@@ -10,7 +10,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-DB_PATH = os.path.join(BASE_DIR, "db", "travelmate.db")
+DB_PATH = os.environ.get("DB_PATH", os.path.join(BASE_DIR, "db", "travelmate.db"))
 SCHEMA_PATH = os.path.join(BASE_DIR, "db", "schema.sql")
 ENV_PATH = os.path.join(BASE_DIR, ".env")
 GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
