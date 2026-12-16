@@ -160,6 +160,14 @@
     return `${sym}${num.toLocaleString(undefined, { maximumFractionDigits: 2 })}`;
   }
 
+  function esc(val) {
+    return String(val ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
   function showToast(msg) {
     const toast = document.getElementById("toast");
     toast.textContent = msg;
@@ -174,6 +182,12 @@
   const mainNav = document.getElementById("mainNav");
   const navToggle = document.getElementById("navToggle");
 
+  function resetPlanEditMode() {
+    state.editingTripId = null;
+    const submitBtn = document.querySelector('#planTripForm button[type="submit"]');
+    if (submitBtn) submitBtn.textContent = "✨ Create My Scrapbook Trip";
+  }
+
   function navigateTo(pageKey) {
     pages.forEach(p => p.classList.toggle("active", p.id === `page-${pageKey}`));
     navLinks.forEach(btn => btn.classList.toggle("active", btn.dataset.page === pageKey));
@@ -184,11 +198,17 @@
   }
 
   navLinks.forEach(btn => {
-    btn.addEventListener("click", () => navigateTo(btn.dataset.page));
+    btn.addEventListener("click", () => {
+      if (btn.dataset.page === "plan") resetPlanEditMode();
+      navigateTo(btn.dataset.page);
+    });
   });
 
   document.querySelectorAll("[data-go]").forEach(el => {
-    el.addEventListener("click", () => navigateTo(el.dataset.go));
+    el.addEventListener("click", () => {
+      if (el.dataset.go === "plan") resetPlanEditMode();
+      navigateTo(el.dataset.go);
+    });
   });
 
   document.querySelector(".brand").addEventListener("click", e => {
@@ -486,6 +506,7 @@
   addActForm.addEventListener("submit", e => {
     e.preventDefault();
     const trip = getActiveTrip();
+    if (!trip) return;
     const day = trip.days[state.activeDayIndex];
     if (!day) return;
 
@@ -518,12 +539,12 @@
 
     document.getElementById("itinTitle").textContent = trip.title;
     document.getElementById("itinMetaBar").innerHTML = `
-      <span class="meta-pill">📍 ${trip.destination}</span>
-      <span class="meta-pill">📅 ${trip.departDate} → ${trip.returnDate} (${trip.duration} Days)</span>
-      <span class="meta-pill">👥 ${trip.travellerType} (${trip.travellerCount})</span>
-      <span class="meta-pill">🛏️ ${trip.accommodation}</span>
-      <span class="meta-pill">⚡ ${trip.pace} Pace</span>
-      <span class="meta-pill">💰 ${formatMoney(trip.budget, trip.currency)}</span>
+      <span class="meta-pill">📍 ${esc(trip.destination)}</span>
+      <span class="meta-pill">📅 ${esc(trip.departDate)} → ${esc(trip.returnDate)} (${esc(trip.duration)} Days)</span>
+      <span class="meta-pill">👥 ${esc(trip.travellerType)} (${esc(trip.travellerCount)})</span>
+      <span class="meta-pill">🛏️ ${esc(trip.accommodation)}</span>
+      <span class="meta-pill">⚡ ${esc(trip.pace)} Pace</span>
+      <span class="meta-pill">💰 ${esc(formatMoney(trip.budget, trip.currency))}</span>
     `;
 
     const dayTabsEl = document.getElementById("dayTabs");
@@ -536,7 +557,7 @@
       btn.setAttribute("aria-selected", String(idx === state.activeDayIndex));
       btn.addEventListener("click", () => {
         state.activeDayIndex = idx;
-        saveState();
+        savePrefs();
         renderItinerary();
       });
       dayTabsEl.appendChild(btn);
@@ -575,11 +596,11 @@
         item.className = "activity-item";
         item.innerHTML = `
           <div class="act-top">
-            <span class="act-time">${act.time}</span>
+            <span class="act-time">${esc(act.time)}</span>
             <button class="act-del" title="Remove activity" aria-label="Remove activity">✕</button>
           </div>
-          <h4>${act.title}</h4>
-          <p>${act.note}</p>
+          <h4>${esc(act.title)}</h4>
+          <p>${esc(act.note)}</p>
         `;
         item.querySelector(".act-del").addEventListener("click", () => {
           day[s.key].splice(actIdx, 1);
@@ -596,6 +617,7 @@
   document.getElementById("addPackForm").addEventListener("submit", e => {
     e.preventDefault();
     const trip = getActiveTrip();
+    if (!trip) return;
     const name = document.getElementById("packItemName").value.trim();
     const cat = document.getElementById("packItemCat").value;
     if (!name) return;
@@ -608,6 +630,7 @@
 
   document.getElementById("uncheckAllPackBtn").addEventListener("click", () => {
     const trip = getActiveTrip();
+    if (!trip) return;
     trip.packing.forEach(i => { i.done = false; });
     saveState();
     renderPacking();
@@ -653,7 +676,7 @@
         li.innerHTML = `
           <label>
             <input type="checkbox" ${item.done ? "checked" : ""} />
-            <span>${item.name}</span>
+            <span>${esc(item.name)}</span>
           </label>
           <button class="icon-del" aria-label="Delete item">✕</button>
         `;
@@ -749,11 +772,11 @@
       li.className = "expense-row";
       li.innerHTML = `
         <div>
-          <span>${exp.title}</span>
-          <small>${exp.cat}</small>
+          <span>${esc(exp.title)}</span>
+          <small>${esc(exp.cat)}</small>
         </div>
         <div style="display:flex;align-items:center;gap:10px;">
-          <span>${formatMoney(exp.amount, trip.currency)}</span>
+          <span>${esc(formatMoney(exp.amount, trip.currency))}</span>
           <button class="icon-del" aria-label="Delete expense">✕</button>
         </div>
       `;
@@ -778,13 +801,13 @@
       card.className = `trip-card ${isActive ? "active-trip" : ""}`;
       card.innerHTML = `
         <div class="trip-card-top">
-          <h3>${t.title}</h3>
-          ${isActive ? `<span class="sticker-pill teal">Open</span>` : `<span class="stamp yellow">${t.duration}D</span>`}
+          <h3>${esc(t.title)}</h3>
+          ${isActive ? `<span class="sticker-pill teal">Open</span>` : `<span class="stamp yellow">${esc(t.duration)}D</span>`}
         </div>
-        <p class="trip-card-meta">📍 ${t.destination}</p>
-        <p class="trip-card-meta">📅 ${t.departDate} → ${t.returnDate}</p>
-        <p class="trip-card-meta">👥 ${t.travellerType} (${t.travellerCount}) · ${t.pace} Pace</p>
-        <p class="trip-card-meta">💰 ${formatMoney(t.budget, t.currency)} · 🛏️ ${t.accommodation}</p>
+        <p class="trip-card-meta">📍 ${esc(t.destination)}</p>
+        <p class="trip-card-meta">📅 ${esc(t.departDate)} → ${esc(t.returnDate)}</p>
+        <p class="trip-card-meta">👥 ${esc(t.travellerType)} (${esc(t.travellerCount)}) · ${esc(t.pace)} Pace</p>
+        <p class="trip-card-meta">💰 ${esc(formatMoney(t.budget, t.currency))} · 🛏️ ${esc(t.accommodation)}</p>
         <div class="trip-card-actions">
           <button class="btn btn-primary btn-sm open-btn">${isActive ? "View Itinerary" : "Open Trip"}</button>
           <button class="btn btn-mint btn-sm edit-btn">Edit</button>

@@ -513,6 +513,9 @@ def normalize_generated_trip(prefs, ai_data):
     }
 
 
+STATIC_FILES = {"index.html", "styles.css", "app.js"}
+
+
 class TravelMateHandler(BaseHTTPRequestHandler):
     def _send_json(self, data, status=200):
         body = json.dumps(data).encode("utf-8")
@@ -542,8 +545,12 @@ class TravelMateHandler(BaseHTTPRequestHandler):
             return self._send_json(trip, 200) if trip else self._send_json({"error": "Not found"}, 404)
 
         rel = "index.html" if path == "/" else path.lstrip("/")
-        file_path = os.path.abspath(os.path.join(BASE_DIR, rel))
-        if not file_path.startswith(BASE_DIR) or not os.path.isfile(file_path):
+        if rel not in STATIC_FILES:
+            self.send_error(404)
+            return
+
+        file_path = os.path.join(BASE_DIR, rel)
+        if not os.path.isfile(file_path):
             self.send_error(404)
             return
 
@@ -558,8 +565,12 @@ class TravelMateHandler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         path = urlparse(self.path).path
-        if path == "/generate-trip":
+        try:
             payload = self._read_json()
+        except (ValueError, UnicodeDecodeError):
+            return self._send_json({"error": "Invalid JSON body"}, 400)
+
+        if path == "/generate-trip":
             if not payload.get("destination"):
                 return self._send_json({"error": "Destination is required"}, 400)
             try:
@@ -577,7 +588,8 @@ class TravelMateHandler(BaseHTTPRequestHandler):
 
         if path != "/api/trips":
             return self._send_json({"error": "Not found"}, 404)
-        payload = self._read_json()
+        if not payload.get("id"):
+            return self._send_json({"error": "Trip id is required"}, 400)
         with get_conn() as conn:
             upsert_trip(conn, payload)
             saved = fetch_trip(conn, payload["id"])
@@ -588,7 +600,10 @@ class TravelMateHandler(BaseHTTPRequestHandler):
         if not path.startswith("/api/trips/"):
             return self._send_json({"error": "Not found"}, 404)
         trip_id = path.split("/api/trips/", 1)[1].strip("/")
-        payload = self._read_json()
+        try:
+            payload = self._read_json()
+        except (ValueError, UnicodeDecodeError):
+            return self._send_json({"error": "Invalid JSON body"}, 400)
         payload["id"] = trip_id
         with get_conn() as conn:
             if not fetch_trip(conn, trip_id):
@@ -614,7 +629,8 @@ class TravelMateHandler(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     init_db()
+    host = os.environ.get("HOST", "0.0.0.0")
     port = int(os.environ.get("PORT", 8000))
-    server = ThreadingHTTPServer(("127.0.0.1", port), TravelMateHandler)
+    server = ThreadingHTTPServer((host, port), TravelMateHandler)
     print(f"TravelMate running at http://127.0.0.1:{port}")
     server.serve_forever()
