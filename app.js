@@ -291,10 +291,14 @@
   let state = loadState();
 
   function loadState() {
+    let activeTripId = DEFAULT_TRIPS[0].id;
+    let activeDayIndex = 0;
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
+        if (parsed && parsed.activeTripId) activeTripId = parsed.activeTripId;
+        if (parsed && Number.isInteger(parsed.activeDayIndex)) activeDayIndex = parsed.activeDayIndex;
         if (parsed && Array.isArray(parsed.trips) && parsed.trips.length) {
           return parsed;
         }
@@ -304,16 +308,22 @@
     }
     return {
       trips: structuredClone(DEFAULT_TRIPS),
-      activeTripId: DEFAULT_TRIPS[0].id,
-      activeDayIndex: 0
+      activeTripId,
+      activeDayIndex
     };
   }
 
   function saveState() {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        activeTripId: state.activeTripId,
+        activeDayIndex: state.activeDayIndex
+      }));
     } catch (_) {
       // Ignore storage quota issues
+    }
+    if (window.TravelMateDB) {
+      window.TravelMateDB.saveAllTrips(state.trips).catch(() => {});
     }
   }
 
@@ -957,5 +967,25 @@
     renderDestinations();
   }
 
+  async function initDB() {
+    if (!window.TravelMateDB) return;
+    try {
+      const dbTrips = await window.TravelMateDB.loadAllTrips();
+      if (dbTrips && dbTrips.length) {
+        state.trips = dbTrips;
+        if (!state.trips.some(t => t.id === state.activeTripId)) {
+          state.activeTripId = state.trips[0].id;
+          state.activeDayIndex = 0;
+        }
+        renderAll();
+      } else {
+        await window.TravelMateDB.saveAllTrips(state.trips);
+      }
+    } catch (_) {
+      // Keep in-memory state if IndexedDB is blocked
+    }
+  }
+
   renderAll();
+  initDB();
 })();
