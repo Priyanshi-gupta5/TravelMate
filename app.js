@@ -124,10 +124,11 @@
       headers: { "Content-Type": "application/json" },
       ...options
     });
+    const data = await res.json().catch(() => ({}));
     if (!res.ok) {
-      throw new Error(`Request failed (${res.status})`);
+      throw new Error(data.error || `Request failed (${res.status})`);
     }
-    return res.json();
+    return data;
   }
 
   async function saveTripToBackend(trip) {
@@ -434,9 +435,8 @@
       return;
     }
 
-    const newTrip = {
-      id: "trip-" + Date.now(),
-      title: `${dest.split(",")[0].trim()} Scrapbook Trip`,
+    const submitBtn = document.querySelector('#planTripForm button[type="submit"]');
+    const prefsPayload = {
       destination: dest,
       departDate,
       returnDate,
@@ -447,36 +447,31 @@
       travellerCount,
       styles,
       accommodation,
-      pace,
-      days: buildGeneratedDays(dest, duration, accommodation, styles, pace),
-      packing: [
-        { id: "pk-" + Date.now() + 1, name: "Passport / ID & Bookings", cat: "Documents", done: false },
-        { id: "pk-" + Date.now() + 2, name: `${duration}x Cozy Outfits`, cat: "Clothes", done: false },
-        { id: "pk-" + Date.now() + 3, name: "Comfortable Walking Shoes", cat: "Clothes", done: false },
-        { id: "pk-" + Date.now() + 4, name: "Camera & Portable Charger", cat: "Tech", done: false },
-        { id: "pk-" + Date.now() + 5, name: "Sunscreen & Lip Balm", cat: "Toiletries", done: false },
-        { id: "pk-" + Date.now() + 6, name: "Scrapbook Pen & Washi Tape", cat: "Extras", done: false }
-      ],
-      expenses: [
-        { id: "ex-" + Date.now() + 1, title: `${accommodation} Booking`, amount: Math.round(budget * 0.35), cat: "Stay" },
-        { id: "ex-" + Date.now() + 2, title: "Transit & Local Passes", amount: Math.round(budget * 0.12), cat: "Transport" },
-        { id: "ex-" + Date.now() + 3, title: "First Day Cafes & Snacks", amount: Math.round(budget * 0.08), cat: "Food" }
-      ]
+      pace
     };
 
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = "⏳ Generating with Groq AI...";
+    }
+
     try {
-      const saved = await apiRequest("/api/trips", {
+      const saved = await apiRequest("/generate-trip", {
         method: "POST",
-        body: JSON.stringify(newTrip)
+        body: JSON.stringify(prefsPayload)
       });
       state.trips.unshift(saved);
       state.activeTripId = saved.id;
       state.activeDayIndex = 0;
       savePrefs();
-      showToast(`✨ Created "${saved.title}"!`);
+      if (submitBtn) submitBtn.textContent = "✨ Create My Scrapbook Trip";
+      showToast(saved.summary ? `✨ ${saved.title}: ${saved.summary}` : `✨ Created "${saved.title}"!`);
       navigateTo("itinerary");
-    } catch (_) {
-      showToast("⚠️ Failed to save trip");
+    } catch (err) {
+      if (submitBtn) submitBtn.textContent = "🔄 Retry Creating Trip";
+      showToast(`⚠️ ${err.message || "Failed to generate trip"}`);
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
     }
   });
 

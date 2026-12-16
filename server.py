@@ -2,6 +2,9 @@ import json
 import mimetypes
 import os
 import sqlite3
+import time
+import urllib.error
+import urllib.request
 from contextlib import contextmanager
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse
@@ -9,6 +12,27 @@ from urllib.parse import urlparse
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DB_PATH = os.path.join(BASE_DIR, "db", "travelmate.db")
 SCHEMA_PATH = os.path.join(BASE_DIR, "db", "schema.sql")
+ENV_PATH = os.path.join(BASE_DIR, ".env")
+GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
+GROQ_MODEL = "openai/gpt-oss-120b"
+
+
+def load_env():
+    if not os.path.isfile(ENV_PATH):
+        return
+    with open(ENV_PATH, "r", encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            k, v = line.split("=", 1)
+            k = k.strip()
+            v = v.strip().strip('"').strip("'")
+            if k and k not in os.environ:
+                os.environ[k] = v
+
+
+load_env()
 
 SEED_TRIPS = [
     {
@@ -336,6 +360,159 @@ def fetch_all_trips(conn):
     return [fetch_trip(conn, tid) for tid in ids]
 
 
+VALID_PACK_CATS = {"Clothes", "Documents", "Toiletries", "Tech", "Extras"}
+VALID_BUDGET_CATS = {"Stay", "Food", "Transport", "Activities", "Shopping"}
+
+
+def generate_trip_with_groq(prefs):
+    api_key = os.environ.get("XAI_API_KEY", "").strip()
+    if not api_key or api_key in {"$$$$$", "your_groq_api_key_here"}:
+        raise ValueError("Server XAI_API_KEY is missing or still a placeholder in .env")
+
+    duration = max(1, min(14, int(prefs.get("duration") or 4)))
+    styles = ", ".join(prefs.get("styles") or ["Cultural & Historic"])
+    prompt = f"""Plan a {duration}-day trip and return ONLY valid JSON (no markdown).
+Preferences:
+- Destination: {prefs.get("destination")}
+- Dates: {prefs.get("departDate")} to {prefs.get("returnDate")} ({duration} days)
+- Budget: {prefs.get("budget")} {prefs.get("currency")}
+- Travellers: {prefs.get("travellerType")} ({prefs.get("travellerCount")})
+- Styles: {styles}
+- Accommodation: {prefs.get("accommodation")}
+- Pace: {prefs.get("pace")}
+
+Return JSON with this exact shape:
+{{
+  "title": "Short catchy trip title",
+  "summary": "2-sentence trip summary mentioning expected seasonal weather",
+  "days": [
+    {{
+      "city": "City or neighborhood name",
+      "hotel": "Realistic stay matching {prefs.get("accommodation")}",
+      "mood": "2-3 word day theme",
+      "morning": [{{"time": "09:00 AM", "title": "Activity", "note": "Short tip"}}],
+      "afternoon": [{{"time": "01:30 PM", "title": "Activity", "note": "Short tip"}}],
+      "evening": [{{"time": "07:00 PM", "title": "Activity", "note": "Short tip"}}]
+    }}
+  ],
+  "packing": [
+    {{"name": "Weather-appropriate item", "cat": "Clothes|Documents|Toiletries|Tech|Extras"}}
+  ],
+  "expenses": [
+    {{"title": "Budget item", "amount": 100, "cat": "Stay|Food|Transport|Activities|Shopping"}}
+  ]
+}}
+Ensure "days" has exactly {duration} items, "packing" includes 6-10 weather-aware items, and "expenses" includes 5-6 items covering the categories within {prefs.get("budget")} {prefs.get("currency")}."""
+
+    body = json.dumps({
+        "model": GROQ_MODEL,
+        "temperature": 0.6,
+        "response_format": {"type": "json_object"},
+        "messages": [
+            {"role": "system", "content": "You are TravelMate, a travel planner returning strictly valid JSON."},
+            {"role": "user", "content": prompt}
+        ]
+    }).encode("utf-8")
+
+    req = urllib.request.Request(
+        GROQ_URL,
+        data=body,
+        method="POST",
+        headers={
+            "Authorization": f"Bearer {api_key}",
+            "Content-Type": "application/json",
+            "User-Agent": "TravelMate/1.0"
+        }
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=45) as resp:
+            raw = json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as err:
+        detail = err.read().decode("utf-8", errors="ignore")
+        raise RuntimeError(f"Groq API error ({err.code}): {detail[:180]}")
+    except urllib.error.URLError as err:
+        raise RuntimeError(f"Network error contacting Groq: {err.reason}")
+
+    content = raw["choices"][0]["message"]["content"].strip()
+    if content.startswith("```"):
+        content = content.strip("`").lstrip("json").strip()
+    return json.loads(content)
+
+
+def normalize_generated_trip(prefs, ai_data):
+    ts = int(time.time() * 1000)
+    trip_id = f"trip-{ts}"
+    duration = max(1, min(14, int(prefs.get("duration") or 4)))
+    dest = (prefs.get("destination") or "Dream Getaway").strip()
+    city_fallback = dest.split(",")[0].strip() or dest
+
+    raw_days = ai_data.get("days") if isinstance(ai_data.get("days"), list) else []
+    days = []
+    for idx in range(duration):
+        src = raw_days[idx] if idx < len(raw_days) and isinstance(raw_days[idx], dict) else {}
+
+        def norm_slot(key, default_time, default_title):
+            items = src.get(key) if isinstance(src.get(key), list) else []
+            cleaned = [
+                {
+                    "time": str(x.get("time") or default_time),
+                    "title": str(x.get("title") or default_title),
+                    "note": str(x.get("note") or "")
+                }
+                for x in items if isinstance(x, dict) and x.get("title")
+            ]
+            return cleaned or [{"time": default_time, "title": default_title, "note": "Explore at your own pace."}]
+
+        days.append({
+            "city": str(src.get("city") or city_fallback),
+            "hotel": str(src.get("hotel") or prefs.get("accommodation") or "Boutique Stay"),
+            "mood": str(src.get("mood") or "Explore & Enjoy"),
+            "morning": norm_slot("morning", "09:00 AM", f"Morning stroll in {city_fallback}"),
+            "afternoon": norm_slot("afternoon", "01:30 PM", f"Local lunch & sights in {city_fallback}"),
+            "evening": norm_slot("evening", "07:00 PM", f"Dinner & sunset walk in {city_fallback}")
+        })
+
+    raw_pack = ai_data.get("packing") if isinstance(ai_data.get("packing"), list) else []
+    packing = []
+    for i, item in enumerate(raw_pack):
+        if isinstance(item, dict) and item.get("name"):
+            cat = item.get("cat") if item.get("cat") in VALID_PACK_CATS else "Extras"
+            packing.append({"id": f"pk-{ts}-{i}", "name": str(item["name"]), "cat": cat, "done": False})
+    if not packing:
+        packing = [{"id": f"pk-{ts}-0", "name": "Passport / ID & Bookings", "cat": "Documents", "done": False}]
+
+    raw_exp = ai_data.get("expenses") if isinstance(ai_data.get("expenses"), list) else []
+    expenses = []
+    for i, item in enumerate(raw_exp):
+        if isinstance(item, dict) and item.get("title"):
+            cat = item.get("cat") if item.get("cat") in VALID_BUDGET_CATS else "Activities"
+            try:
+                amt = round(max(1.0, float(item.get("amount") or 50)), 2)
+            except (TypeError, ValueError):
+                amt = 50.0
+            expenses.append({"id": f"ex-{ts}-{i}", "title": str(item["title"]), "amount": amt, "cat": cat})
+
+    return {
+        "id": trip_id,
+        "title": str(ai_data.get("title") or f"{city_fallback} Scrapbook Trip"),
+        "summary": str(ai_data.get("summary") or ""),
+        "destination": dest,
+        "departDate": str(prefs.get("departDate") or ""),
+        "returnDate": str(prefs.get("returnDate") or ""),
+        "duration": duration,
+        "currency": str(prefs.get("currency") or "USD"),
+        "budget": float(prefs.get("budget") or 1000),
+        "travellerType": str(prefs.get("travellerType") or "Couple / Pair"),
+        "travellerCount": int(prefs.get("travellerCount") or 2),
+        "styles": prefs.get("styles") or ["Cultural & Historic"],
+        "accommodation": str(prefs.get("accommodation") or "Boutique Hotel"),
+        "pace": str(prefs.get("pace") or "Balanced"),
+        "days": days,
+        "packing": packing,
+        "expenses": expenses
+    }
+
+
 class TravelMateHandler(BaseHTTPRequestHandler):
     def _send_json(self, data, status=200):
         body = json.dumps(data).encode("utf-8")
@@ -381,6 +558,23 @@ class TravelMateHandler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         path = urlparse(self.path).path
+        if path == "/generate-trip":
+            payload = self._read_json()
+            if not payload.get("destination"):
+                return self._send_json({"error": "Destination is required"}, 400)
+            try:
+                ai_data = generate_trip_with_groq(payload)
+                trip = normalize_generated_trip(payload, ai_data)
+                with get_conn() as conn:
+                    upsert_trip(conn, trip)
+                    saved = fetch_trip(conn, trip["id"])
+                saved["summary"] = trip["summary"]
+                return self._send_json(saved, 201)
+            except ValueError as err:
+                return self._send_json({"error": str(err)}, 400)
+            except Exception as err:
+                return self._send_json({"error": str(err)}, 502)
+
         if path != "/api/trips":
             return self._send_json({"error": "Not found"}, 404)
         payload = self._read_json()
