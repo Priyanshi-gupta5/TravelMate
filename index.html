@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TravelMate — Cute Scrapbook Travel Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Decorative floating background doodles -->
+  <div class="bg-doodles" aria-hidden="true">
+    <svg class="doodle d-plane" viewBox="0 0 64 64" fill="none">
+      <path d="M8 34L54 12L40 52L29 37L8 34Z" fill="#FFB5C2" stroke="#3A2E39" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M29 37L54 12" stroke="#3A2E39" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
+    <svg class="doodle d-sun" viewBox="0 0 64 64" fill="none">
+      <circle cx="32" cy="32" r="13" fill="#FFE599" stroke="#3A2E39" stroke-width="2.5"/>
+      <path d="M32 6V13M32 51V58M6 32H13M51 32H58M14 14L19 19M45 45L50 50M50 14L45 19M19 45L14 50" stroke="#3A2E39" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
+    <svg class="doodle d-sparkle" viewBox="0 0 48 48" fill="none">
+      <path d="M24 4L28 20L44 24L28 28L24 44L20 28L4 24L20 20L24 4Z" fill="#B8EBD0" stroke="#3A2E39" stroke-width="2.2" stroke-linejoin="round"/>
+    </svg>
+  </div>
+
+  <!-- Top Scrapbook Navbar -->
+  <header class="site-header">
+    <div class="nav-inner">
+      <a href="#home" class="brand" data-nav="home">
+        <span class="brand-badge">✈</span>
+        <span class="brand-text">
+          <span class="brand-name">TravelMate</span>
+          <span class="brand-tag">scrapbook planner</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+        <button class="nav-link active" data-page="home">Home</button>
+        <button class="nav-link" data-page="plan">Plan Trip</button>
+        <button class="nav-link" data-page="itinerary">Itinerary</button>
+        <button class="nav-link" data-page="packing">Packing List</button>
+        <button class="nav-link" data-page="budget">Budget</button>
+        <button class="nav-link" data-page="mytrips">My Trips</button>
+        <button class="nav-link" data-page="destinations">Destinations</button>
+        <button class="nav-link" data-page="about">About</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <!-- ==================== HOME ==================== -->
+    <section id="page-home" class="page active">
+      <div class="hero-scrapbook">
+        <div class="hero-copy">
+          <div class="sticker-pill pink">✨ Your Pocket Adventure Journal</div>
+          <h1>Collect Moments, <span class="highlight-yellow">Sketch</span> Your Next Getaway!</h1>
+          <p class="hero-sub">
+            Plan cute day-by-day itineraries, pack stress-free, track your travel coins, and keep all your dream trips in one cozy pastel scrapbook.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" data-go="plan">✈ Plan a New Trip</button>
+            <button class="btn btn-mint" data-go="destinations">🗺 Explore Destinations</button>
+            <button class="btn btn-cream" data-go="itinerary">📅 View Active Itinerary</button>
+          </div>
+          <div class="hero-stickers">
+            <span class="stamp teal">PASSPORT READY</span>
+            <span class="stamp yellow">NO STRESS ★</span>
+            <span class="stamp pink">100% COZY</span>
+          </div>
+        </div>
+
+        <div class="hero-polaroids">
+          <div class="polaroid p-one">
+            <div class="washi-tape tape-mint"></div>
+            <div class="polaroid-art art-kyoto">
+              <span class="art-emoji">⛩️🌸</span>
+              <span class="art-badge">Spring '26</span>
+            </div>
+            <p class="polaroid-caption">Kyoto Lantern Walks</p>
+          </div>
+          <div class="polaroid p-two">
+            <div class="washi-tape tape-pink"></div>
+            <div class="polaroid-art art-amalfi">
+              <span class="art-emoji">🍋⛵</span>
+              <span class="art-badge">Summer</span>
+            </div>
+            <p class="polaroid-caption">Amalfi Lemon Coves</p>
+          </div>
+          <div class="polaroid p-three">
+            <div class="washi-tape tape-yellow"></div>
+            <div class="polaroid-art art-alps">
+              <span class="art-emoji">🏔️🚂</span>
+              <span class="art-badge">Scenic</span>
+            </div>
+            <p class="polaroid-caption">Swiss Express Views</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-heading">
+        <h2>Inside Your Travel Scrapbook</h2>
+        <p>Everything you need for a dreamy, well-organized adventure</p>
+      </div>
+
+      <div class="feature-grid">
+        <article class="scrap-card bg-pink-soft" data-go="plan">
+          <div class="card-icon">🧭</div>
+          <h3>Custom Trip Builder</h3>
+          <p>Pick your dates, currency, companions, travel style, stay type & pace to craft a tailored trip.</p>
+          <span class="card-link">Start planning →</span>
+        </article>
+        <article class="scrap-card bg-yellow-soft" data-go="itinerary">
+          <div class="card-icon">🗓️</div>
+          <h3>Day-by-Day Tabs</h3>
+          <p>Browse Day 1, Day 2, and beyond with city, cozy hotel stay, and Morning, Afternoon & Evening plans.</p>
+          <span class="card-link">Open itinerary →</span>
+        </article>
+        <article class="scrap-card bg-mint-soft" data-go="packing">
+          <div class="card-icon">🧳</div>
+          <h3>Cute Packing Checklist</h3>
+          <p>Tick off outfits, travel docs, toiletries & camera gear with an instant packing progress bar.</p>
+          <span class="card-link">Check bags →</span>
+        </article>
+        <article class="scrap-card bg-cream-soft" data-go="budget">
+          <div class="card-icon">🪙</div>
+          <h3>Scrapbook Budget Jar</h3>
+          <p>Log expenses in your chosen currency and watch category bars keep your spending on track.</p>
+          <span class="card-link">Count coins →</span>
+        </article>
+      </div>
+
+      <div class="active-trip-banner">
+        <div>
+          <span class="sticker-pill teal">Currently Open Trip</span>
+          <h3 id="homeActiveTitle">Kyoto & Osaka Blossom Escape</h3>
+          <p id="homeActiveMeta">5 Days · Couple (2) · Cultural & Historic · Balanced Pace</p>
+        </div>
+        <button class="btn btn-primary" data-go="itinerary">Jump to Itinerary →</button>
+      </div>
+    </section>
+
+    <!-- ==================== PLAN TRIP ==================== -->
+    <section id="page-plan" class="page">
+      <div class="page-header">
+        <div class="sticker-pill yellow">✏️ Trip Sketchpad</div>
+        <h1>Plan Your Dream Trip</h1>
+        <p>Fill out your travel wishes and TravelMate will assemble your itinerary, packing list, and budget!</p>
+      </div>
+
+      <form id="planTripForm" class="scrap-form-card">
+        <div class="washi-tape tape-pink center-tape"></div>
+
+        <div class="form-grid">
+          <div class="form-group span-2">
+            <label for="tripDest">Destination <span>*</span></label>
+            <input type="text" id="tripDest" list="destSuggestions" placeholder="e.g., Kyoto, Japan or Amalfi Coast, Italy" required />
+            <datalist id="destSuggestions">
+              <option value="Kyoto, Japan"></option>
+              <option value="Amalfi Coast, Italy"></option>
+              <option value="Paris, France"></option>
+              <option value="Bali, Indonesia"></option>
+              <option value="Swiss Alps, Switzerland"></option>
+              <option value="Santorini, Greece"></option>
+              <option value="Jaipur, India"></option>
+              <option value="Reykjavik, Iceland"></option>
+            </datalist>
+          </div>
+
+          <div class="form-group">
+            <label for="departDate">Departure Date <span>*</span></label>
+            <input type="date" id="departDate" required />
+          </div>
+
+          <div class="form-group">
+            <label for="returnDate">Return Date <span>*</span></label>
+            <input type="date" id="returnDate" required />
+          </div>
+
+          <div class="form-group">
+            <label for="tripDuration">Duration (Days)</label>
+            <div class="input-with-note">
+              <input type="number" id="tripDuration" min="1" max="14" value="4" required />
+              <small id="durationHint">Auto-synced with dates (1–14 days)</small>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="tripBudget">Total Budget & Currency</label>
+            <div class="budget-input-row">
+              <select id="tripCurrency" aria-label="Currency">
+                <option value="USD" data-symbol="$">USD ($)</option>
+                <option value="EUR" data-symbol="€">EUR (€)</option>
+                <option value="GBP" data-symbol="£">GBP (£)</option>
+                <option value="JPY" data-symbol="¥">JPY (¥)</option>
+                <option value="INR" data-symbol="₹">INR (₹)</option>
+                <option value="AUD" data-symbol="A$">AUD (A$)</option>
+              </select>
+              <input type="number" id="tripBudget" min="50" step="50" value="1800" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="travellerType">Travellers Type</label>
+            <select id="travellerType">
+              <option value="Couple / Pair">Couple / Pair 💑</option>
+              <option value="Solo">Solo 🧳</option>
+              <option value="Family">Family 👨‍👩‍👧‍👦</option>
+              <option value="Friends">Friends 👯</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="travellerCount">Number of Travellers</label>
+            <div class="stepper">
+              <button type="button" class="step-btn" id="decTravellers" aria-label="Decrease travellers">−</button>
+              <input type="number" id="travellerCount" min="1" max="20" value="2" required />
+              <button type="button" class="step-btn" id="incTravellers" aria-label="Increase travellers">+</button>
+            </div>
+          </div>
+
+          <div class="form-group span-2">
+            <label>Travel Style <small>(pick one or more)</small></label>
+            <div class="chip-group" id="styleChips">
+              <label class="chip-check"><input type="checkbox" value="Cultural & Historic" checked /><span>🏛️ Cultural & Historic</span></label>
+              <label class="chip-check"><input type="checkbox" value="Adventure" /><span>🥾 Adventure</span></label>
+              <label class="chip-check"><input type="checkbox" value="Beach" /><span>🏖️ Beach</span></label>
+              <label class="chip-check"><input type="checkbox" value="Luxury" /><span>✨ Luxury</span></label>
+              <label class="chip-check"><input type="checkbox" value="Romantic" checked /><span>💌 Romantic</span></label>
+              <label class="chip-check"><input type="checkbox" value="Foodie" /><span>🥐 Foodie</span></label>
+              <label class="chip-check"><input type="checkbox" value="Nature & Cozy" /><span>🌿 Nature & Cozy</span></label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="tripAccommodation">Accommodation</label>
+            <select id="tripAccommodation">
+              <option value="Boutique Hotel">Boutique Hotel 🏨</option>
+              <option value="Cozy Airbnb / Cottage">Cozy Airbnb / Cottage 🏡</option>
+              <option value="Luxury Resort">Luxury Resort 🌴</option>
+              <option value="Heritage Ryokan / Inn">Heritage Ryokan / Inn 🏮</option>
+              <option value="Budget Hostel / Cabin">Budget Hostel / Cabin 🎒</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Travel Pace</label>
+            <div class="radio-pills" id="paceRadios">
+              <label class="radio-pill"><input type="radio" name="pace" value="Relaxed" /><span>🐢 Relaxed</span></label>
+              <label class="radio-pill"><input type="radio" name="pace" value="Balanced" checked /><span>🚲 Balanced</span></label>
+              <label class="radio-pill"><input type="radio" name="pace" value="Packed" /><span>🚀 Packed</span></label>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-footer">
+          <button type="button" class="btn btn-cream" id="fillSampleBtn">🎲 Surprise Me</button>
+          <button type="submit" class="btn btn-primary">✨ Create My Scrapbook Trip</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ==================== ITINERARY ==================== -->
+    <section id="page-itinerary" class="page">
+      <div class="page-header">
+        <div class="sticker-pill teal">🗓️ Daily Scrapbook</div>
+        <h1 id="itinTitle">Kyoto & Osaka Blossom Escape</h1>
+        <div class="trip-meta-bar" id="itinMetaBar"></div>
+      </div>
+
+      <div class="itinerary-toolbar">
+        <div class="day-tabs" id="dayTabs" role="tablist" aria-label="Trip days"></div>
+        <button class="btn btn-mint btn-sm" id="toggleAddActivityBtn">+ Add Activity</button>
+      </div>
+
+      <form id="addActivityForm" class="mini-scrap-form hidden">
+        <h4>Add a Cute Stop to <span id="addActivityDayLabel">Day 1</span></h4>
+        <div class="mini-form-row">
+          <select id="actSlot">
+            <option value="morning">🌅 Morning</option>
+            <option value="afternoon">☀️ Afternoon</option>
+            <option value="evening">🌙 Evening</option>
+          </select>
+          <input type="text" id="actTime" placeholder="e.g., 10:30 AM" required />
+          <input type="text" id="actTitle" placeholder="Activity title (e.g., Matcha Cafe)" required />
+          <input type="text" id="actNote" placeholder="Short cozy note..." />
+          <button type="submit" class="btn btn-primary btn-sm">Add</button>
+        </div>
+      </form>
+
+      <div class="day-overview-card" id="dayOverviewCard">
+        <div class="overview-pill">
+          <span class="ov-label">📍 City</span>
+          <strong id="dayCity">Kyoto</strong>
+        </div>
+        <div class="overview-pill">
+          <span class="ov-label">🛏️ Hotel / Stay</span>
+          <strong id="dayHotel">Hana-no-Ie Boutique Ryokan</strong>
+        </div>
+        <div class="overview-pill">
+          <span class="ov-label">✨ Day Mood</span>
+          <strong id="dayMood">Temples & Tea Houses</strong>
+        </div>
+      </div>
+
+      <div class="schedule-columns" id="scheduleColumns">
+        <!-- Morning, Afternoon, Evening cards rendered by JS -->
+      </div>
+    </section>
+
+    <!-- ==================== PACKING LIST ==================== -->
+    <section id="page-packing" class="page">
+      <div class="page-header">
+        <div class="sticker-pill mint">🧳 Bag Check</div>
+        <h1>Packing List</h1>
+        <p id="packingSubtitle">Pack smart & cute for your upcoming trip</p>
+      </div>
+
+      <div class="packing-top-card">
+        <div class="progress-wrap">
+          <div class="progress-labels">
+            <span>Packing Progress</span>
+            <strong id="packingStats">0 / 0 packed (0%)</strong>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill mint-fill" id="packingProgressBar"></div>
+          </div>
+        </div>
+        <div class="packing-actions">
+          <button class="btn btn-cream btn-sm" id="uncheckAllPackBtn">Reset Checks</button>
+        </div>
+      </div>
+
+      <form id="addPackForm" class="mini-scrap-form">
+        <div class="mini-form-row">
+          <input type="text" id="packItemName" placeholder="Add item (e.g., Polaroid film, Sunhat)..." required />
+          <select id="packItemCat">
+            <option value="Clothes">👗 Clothes</option>
+            <option value="Documents">🛂 Documents</option>
+            <option value="Toiletries">🧴 Toiletries</option>
+            <option value="Tech">📸 Tech & Camera</option>
+            <option value="Extras">🍓 Cozy Extras</option>
+          </select>
+          <button type="submit" class="btn btn-primary btn-sm">+ Pack Item</button>
+        </div>
+      </form>
+
+      <div class="packing-grid" id="packingGrid"></div>
+    </section>
+
+    <!-- ==================== BUDGET ==================== -->
+    <section id="page-budget" class="page">
+      <div class="page-header">
+        <div class="sticker-pill pink">🪙 Travel Coin Jar</div>
+        <h1>Trip Budget</h1>
+        <p id="budgetSubtitle">Keep tabs on stays, snacks, tickets & souvenirs</p>
+      </div>
+
+      <div class="budget-summary-grid">
+        <div class="budget-stat-card bg-yellow-soft">
+          <span>Total Budget</span>
+          <strong id="statTotalBudget">$1,800</strong>
+        </div>
+        <div class="budget-stat-card bg-pink-soft">
+          <span>Planned / Spent</span>
+          <strong id="statSpentBudget">$0</strong>
+        </div>
+        <div class="budget-stat-card bg-mint-soft">
+          <span>Remaining</span>
+          <strong id="statRemainingBudget">$1,800</strong>
+        </div>
+      </div>
+
+      <div class="budget-layout">
+        <div class="scrap-panel">
+          <h3>Category Breakdown</h3>
+          <div id="budgetCategories" class="category-bars"></div>
+        </div>
+
+        <div class="scrap-panel">
+          <h3>Log an Expense</h3>
+          <form id="addExpenseForm" class="expense-form">
+            <input type="text" id="expTitle" placeholder="What did you buy? (e.g., Gelato & Espresso)" required />
+            <div class="mini-form-row">
+              <input type="number" id="expAmount" min="1" step="0.01" placeholder="Amount" required />
+              <select id="expCategory">
+                <option value="Stay">🛏️ Stay</option>
+                <option value="Food">🍜 Food</option>
+                <option value="Transport">🚆 Transport</option>
+                <option value="Activities">🎟️ Activities</option>
+                <option value="Shopping">🎁 Shopping</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm">+ Add Expense</button>
+          </form>
+
+          <h4 class="exp-list-heading">Recent Expenses</h4>
+          <ul id="expenseList" class="expense-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MY TRIPS ==================== -->
+    <section id="page-mytrips" class="page">
+      <div class="page-header">
+        <div class="sticker-pill yellow">📒 Memory Shelf</div>
+        <h1>My Saved Trips</h1>
+        <p>Switch between your saved adventures or start a fresh scrapbook entry</p>
+      </div>
+
+      <div class="mytrips-toolbar">
+        <span id="tripCountLabel" class="stamp teal">3 TRIPS SAVED</span>
+        <button class="btn btn-primary btn-sm" data-go="plan">+ Plan Another Trip</button>
+      </div>
+
+      <div class="trips-grid" id="myTripsGrid"></div>
+    </section>
+
+    <!-- ==================== DESTINATIONS ==================== -->
+    <section id="page-destinations" class="page">
+      <div class="page-header">
+        <div class="sticker-pill mint">🌍 Postcard Wall</div>
+        <h1>Dream Destinations</h1>
+        <p>Pick a pastel postcard to pre-fill your trip planner in one click</p>
+      </div>
+
+      <div class="filter-bar" id="destFilterBar">
+        <button class="filter-chip active" data-filter="All">All</button>
+        <button class="filter-chip" data-filter="Cultural & Historic">🏛️ Cultural & Historic</button>
+        <button class="filter-chip" data-filter="Beach">🏖️ Beach</button>
+        <button class="filter-chip" data-filter="Adventure">🥾 Adventure</button>
+        <button class="filter-chip" data-filter="Romantic">💌 Romantic</button>
+        <button class="filter-chip" data-filter="Luxury">✨ Luxury</button>
+      </div>
+
+      <div class="destinations-grid" id="destinationsGrid"></div>
+    </section>
+
+    <!-- ==================== ABOUT ==================== -->
+    <section id="page-about" class="page">
+      <div class="page-header">
+        <div class="sticker-pill pink">💌 Hello Traveller!</div>
+        <h1>About TravelMate</h1>
+        <p>A cozy, offline-friendly travel scrapbook made for joyful planning</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="scrap-panel">
+          <div class="washi-tape tape-yellow center-tape"></div>
+          <h3>Why a Scrapbook Planner?</h3>
+          <p>
+            Planning a vacation shouldn't feel like filling out tax forms! <strong>TravelMate</strong> turns trip prep into a playful paper-and-sticker journal where your itinerary, packing list, and coin jar live side-by-side.
+          </p>
+          <ul class="cute-list">
+            <li>🌸 Warm pastel palette with hand-drawn borders & washi-tape accents</li>
+            <li>📅 Interactive Day 1 / Day 2 / Day N schedules with Morning, Afternoon & Evening cards</li>
+            <li>🪙 Multi-currency budget tracker & custom packing checklist</li>
+            <li>💾 Runs 100% in your browser with pure HTML, CSS & JavaScript</li>
+          </ul>
+        </div>
+
+        <div class="scrap-panel bg-mint-soft">
+          <div class="washi-tape tape-pink center-tape"></div>
+          <h3>Quick Scrapbook Tips</h3>
+          <div class="faq-item">
+            <strong>Can I customize my itinerary?</strong>
+            <p>Yes! Open any day tab in Itinerary and click <em>+ Add Activity</em> to jot down cafes, trains, or sunset spots.</p>
+          </div>
+          <div class="faq-item">
+            <strong>How do currencies work?</strong>
+            <p>Choose your currency when creating a trip in Plan Trip—your Budget tab automatically formats everything in that currency.</p>
+          </div>
+          <div class="faq-item">
+            <strong>Are my changes saved?</strong>
+            <p>Your trips, packed items, and expenses are stored locally in your browser so your scrapbook stays ready when you return.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="brand-badge">✈</div>
+        <div>
+          <strong>TravelMate</strong>
+          <p>Made with pastel doodles, warm tea & wanderlust.</p>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <button data-go="home">Home</button>
+        <button data-go="plan">Plan Trip</button>
+        <button data-go="itinerary">Itinerary</button>
+        <button data-go="packing">Packing</button>
+        <button data-go="budget">Budget</button>
+        <button data-go="mytrips">My Trips</button>
+        <button data-go="destinations">Destinations</button>
+        <button data-go="about">About</button>
+      </div>
+
+      <form class="footer-postcard" id="postcardForm">
+        <label for="postcardEmail">Send yourself a travel reminder note:</label>
+        <div class="postcard-row">
+          <input type="text" id="postcardEmail" placeholder="Write a dreamy note..." />
+          <button type="submit" class="btn btn-primary btn-sm">Stamp 💌</button>
+        </div>
+        <small id="postcardMsg" class="postcard-feedback"></small>
+      </form>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 TravelMate Scrapbook Planner · Pure HTML, CSS & JS</span>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
