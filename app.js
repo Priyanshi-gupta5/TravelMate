@@ -83,215 +83,12 @@
     }
   ];
 
-  const DEFAULT_TRIPS = [
-    {
-      id: "trip-kyoto",
-      title: "Kyoto & Osaka Blossom Escape",
-      destination: "Kyoto, Japan",
-      departDate: "2026-04-10",
-      returnDate: "2026-04-14",
-      duration: 5,
-      currency: "USD",
-      budget: 2200,
-      travellerType: "Couple / Pair",
-      travellerCount: 2,
-      styles: ["Cultural & Historic", "Romantic", "Foodie"],
-      accommodation: "Heritage Ryokan / Inn",
-      pace: "Balanced",
-      days: [
-        {
-          city: "Kyoto (Gion)",
-          hotel: "Hana-no-Ie Boutique Ryokan",
-          mood: "Lanterns & Shrines",
-          morning: [
-            { time: "08:30 AM", title: "Fushimi Inari Torii Walk", note: "Arrive early for quiet photo spots under vermilion gates." },
-            { time: "10:45 AM", title: "Matcha Parfait at Uji Tea House", note: "Try roasted hojicha soft-serve." }
-          ],
-          afternoon: [
-            { time: "01:00 PM", title: "Nishiki Market Grazing", note: "Tamagoyaki skewers, yuzu mochi & sesame snacks." },
-            { time: "03:30 PM", title: "Kiyomizu-dera Wooden Terrace", note: "Panoramic cherry blossom views over the valley." }
-          ],
-          evening: [
-            { time: "06:30 PM", title: "Pontocho Alley Stroll", note: "Paper lanterns glowing beside the Kamogawa River." },
-            { time: "08:00 PM", title: "Kaiseki Welcome Dinner", note: "Seasonal spring tasting menu." }
-          ]
-        },
-        {
-          city: "Kyoto (Arashiyama)",
-          hotel: "Hana-no-Ie Boutique Ryokan",
-          mood: "Bamboo & Riverboats",
-          morning: [
-            { time: "08:00 AM", title: "Arashiyama Bamboo Grove", note: "Peaceful morning breeze through towering green stalks." },
-            { time: "10:00 AM", title: "Tenryu-ji Zen Garden", note: "Koi pond & mountain reflection." }
-          ],
-          afternoon: [
-            { time: "12:30 PM", title: "Riverside Tofu Lunch", note: "Window table overlooking Katsura River." },
-            { time: "02:30 PM", title: "Kimono Forest & Foot Bath", note: "Cute station pillars & warm cedar soak." }
-          ],
-          evening: [
-            { time: "06:00 PM", title: "Ramen & Gyoza Stop", note: "Cozy counter seats near Kyoto Station." },
-            { time: "08:15 PM", title: "Night Illumination at Nijo Castle", note: "Sakura projection art on castle walls." }
-          ]
-        },
-        {
-          city: "Nara (Day Trip)",
-          hotel: "Hana-no-Ie Boutique Ryokan",
-          mood: "Bowing Deer & Giants",
-          morning: [
-            { time: "09:00 AM", title: "JR Express to Nara", note: "45-minute scenic train ride." },
-            { time: "10:00 AM", title: "Nara Deer Park", note: "Buy rice crackers and watch polite deer bow." }
-          ],
-          afternoon: [
-            { time: "01:00 PM", title: "Todai-ji Great Buddha Hall", note: "Largest wooden temple & giant bronze Buddha." },
-            { time: "03:30 PM", title: "Nakatanidou Mochi Pounding", note: "Warm mugwort mochi fresh off the mallet." }
-          ],
-          evening: [
-            { time: "06:30 PM", title: "Return to Kyoto & Izakaya", note: "Yakitori skewers & yuzu soda." }
-          ]
-        },
-        {
-          city: "Osaka",
-          hotel: "Mimaru Pastel Loft Namba",
-          mood: "Neon & Street Food",
-          morning: [
-            { time: "09:30 AM", title: "Osaka Castle Park", note: "Moats lined with pink blossoms." },
-            { time: "11:15 AM", title: "Kuromon Market Brunch", note: "Fresh strawberries & grilled scallops." }
-          ],
-          afternoon: [
-            { time: "02:00 PM", title: "Nakazakicho Vintage Cafes", note: "Indie stationery shops & latte art." },
-            { time: "04:30 PM", title: "Umeda Sky Observatory", note: "Golden hour over Osaka skyline." }
-          ],
-          evening: [
-            { time: "07:00 PM", title: "Dotonbori Canal & Takoyaki", note: "Snap a polaroid by the Glico sign!" }
-          ]
-        },
-        {
-          city: "Kyoto / Departure",
-          hotel: "Check-out",
-          mood: "Souvenirs & Postcards",
-          morning: [
-            { time: "09:00 AM", title: "Fluffy Soufflé Pancakes", note: "Slow celebratory farewell breakfast." },
-            { time: "11:00 AM", title: "Stationery & Stamp Shopping", note: "Pick up washi tape & eki stamps." }
-          ],
-          afternoon: [
-            { time: "02:00 PM", title: "Haruka Airport Express", note: "Head to KIX with full memory cards." }
-          ],
-          evening: [
-            { time: "06:00 PM", title: "Homebound Flight", note: "Organize polaroids in TravelMate!" }
-          ]
-        }
-      ],
-      packing: [
-        { id: "p1", name: "Passport & JR Rail Pass", cat: "Documents", done: true },
-        { id: "p2", name: "Light Trench Coat", cat: "Clothes", done: true },
-        { id: "p3", name: "Comfy Walking Sneakers", cat: "Clothes", done: false },
-        { id: "p4", name: "Polaroid Camera & Film", cat: "Tech", done: false },
-        { id: "p5", name: "Power Bank & Adapter", cat: "Tech", done: true },
-        { id: "p6", name: "Travel Toothbrush & Lip Balm", cat: "Toiletries", done: false },
-        { id: "p7", name: "Stamp Notebook for Shrines", cat: "Extras", done: false }
-      ],
-      expenses: [
-        { id: "e1", title: "Ryokan 3-Night Deposit", amount: 640, cat: "Stay" },
-        { id: "e2", title: "Regional Rail Passes", amount: 220, cat: "Transport" },
-        { id: "e3", title: "Matcha & Street Food Fund", amount: 145, cat: "Food" },
-        { id: "e4", title: "Castle & Garden Tickets", amount: 65, cat: "Activities" },
-        { id: "e5", title: "Washi Tape & Ceramic Cups", amount: 55, cat: "Shopping" }
-      ]
-    },
-    {
-      id: "trip-amalfi",
-      title: "Amalfi Lemon & Sea Getaway",
-      destination: "Amalfi Coast, Italy",
-      departDate: "2026-06-18",
-      returnDate: "2026-06-21",
-      duration: 4,
-      currency: "EUR",
-      budget: 2400,
-      travellerType: "Friends",
-      travellerCount: 3,
-      styles: ["Beach", "Foodie", "Romantic"],
-      accommodation: "Boutique Hotel",
-      pace: "Relaxed",
-      days: [
-        {
-          city: "Positano",
-          hotel: "Villa Limonata Sea View",
-          mood: "Pastel Cliffs & Gelato",
-          morning: [
-            { time: "09:30 AM", title: "Espresso & Sfogliatella", note: "Terrace breakfast overlooking pastel houses." }
-          ],
-          afternoon: [
-            { time: "01:30 PM", title: "Spiaggia Grande Beach Loungers", note: "Striped umbrellas & turquoise swims." }
-          ],
-          evening: [
-            { time: "07:30 PM", title: "Cliffside Pasta alle Vongole", note: "Watch sunset boats bobbing in the bay." }
-          ]
-        },
-        {
-          city: "Ravello",
-          hotel: "Villa Limonata Sea View",
-          mood: "Gardens & Ceramics",
-          morning: [
-            { time: "10:00 AM", title: "Villa Cimbrone Terrace of Infinity", note: "Marble busts & sky-high sea views." }
-          ],
-          afternoon: [
-            { time: "02:00 PM", title: "Hand-Painted Ceramic Shopping", note: "Lemon bowls & coastal tiles." }
-          ],
-          evening: [
-            { time: "07:00 PM", title: "Sunset Aperitivo", note: "Citrus spritz & olives." }
-          ]
-        },
-        {
-          city: "Capri (Boat Day)",
-          hotel: "Villa Limonata Sea View",
-          mood: "Sea Caves & Lemonade",
-          morning: [
-            { time: "09:00 AM", title: "Wooden Gozzo Boat Charter", note: "Cruise past Faraglioni sea stacks." }
-          ],
-          afternoon: [
-            { time: "01:30 PM", title: "Anacapri Chairlift to Monte Solaro", note: "360° island panorama." }
-          ],
-          evening: [
-            { time: "08:00 PM", title: "Wood-Fired Pizza Night", note: "Classic Margherita & tiramisu." }
-          ]
-        },
-        {
-          city: "Amalfi Town",
-          hotel: "Check-out",
-          mood: "Cathedral Steps & Goodbye",
-          morning: [
-            { time: "09:30 AM", title: "Duomo di Sant'Andrea & Lemon Sorbet", note: "Served inside a giant Amalfi lemon!" }
-          ],
-          afternoon: [
-            { time: "02:00 PM", title: "Ferry Back to Salerno", note: "Final sea breeze photos." }
-          ],
-          evening: [
-            { time: "06:30 PM", title: "Train to Naples", note: "Heading home with lemon soaps." }
-          ]
-        }
-      ],
-      packing: [
-        { id: "a1", name: "Linen Sundress / Shirts", cat: "Clothes", done: true },
-        { id: "a2", name: "Straw Sunhat & Sunglasses", cat: "Clothes", done: true },
-        { id: "a3", name: "Reef-Safe Sunscreen", cat: "Toiletries", done: false },
-        { id: "a4", name: "EU Passport & Ferry Tickets", cat: "Documents", done: true },
-        { id: "a5", name: "Waterproof Phone Pouch", cat: "Tech", done: false }
-      ],
-      expenses: [
-        { id: "ae1", title: "Sea View Boutique Hotel", amount: 880, cat: "Stay" },
-        { id: "ae2", title: "Capri Boat Excursion", amount: 310, cat: "Activities" },
-        { id: "ae3", title: "Gelato & Trattoria Dinners", amount: 260, cat: "Food" },
-        { id: "ae4", title: "Coastal Ferries & Transfers", amount: 140, cat: "Transport" }
-      ]
-    }
-  ];
+  const STORAGE_KEY = "travelmate_ui_prefs_v1";
 
-  const STORAGE_KEY = "travelmate_scrapbook_v1";
+  let state = loadPrefs();
 
-  let state = loadState();
-
-  function loadState() {
-    let activeTripId = DEFAULT_TRIPS[0].id;
+  function loadPrefs() {
+    let activeTripId = null;
     let activeDayIndex = 0;
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
@@ -299,36 +96,61 @@
         const parsed = JSON.parse(raw);
         if (parsed && parsed.activeTripId) activeTripId = parsed.activeTripId;
         if (parsed && Number.isInteger(parsed.activeDayIndex)) activeDayIndex = parsed.activeDayIndex;
-        if (parsed && Array.isArray(parsed.trips) && parsed.trips.length) {
-          return parsed;
-        }
       }
     } catch (_) {
-      // Fallback to default state
+      // Ignore preference storage errors
     }
     return {
-      trips: structuredClone(DEFAULT_TRIPS),
+      trips: [],
       activeTripId,
-      activeDayIndex
+      activeDayIndex,
+      editingTripId: null
     };
   }
 
-  function saveState() {
+  function savePrefs() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify({
         activeTripId: state.activeTripId,
         activeDayIndex: state.activeDayIndex
       }));
     } catch (_) {
-      // Ignore storage quota issues
-    }
-    if (window.TravelMateDB) {
-      window.TravelMateDB.saveAllTrips(state.trips).catch(() => {});
+      // Ignore storage errors
     }
   }
 
+  async function apiRequest(url, options = {}) {
+    const res = await fetch(url, {
+      headers: { "Content-Type": "application/json" },
+      ...options
+    });
+    if (!res.ok) {
+      throw new Error(`Request failed (${res.status})`);
+    }
+    return res.json();
+  }
+
+  async function saveTripToBackend(trip) {
+    if (!trip) return;
+    try {
+      const updated = await apiRequest(`/api/trips/${encodeURIComponent(trip.id)}`, {
+        method: "PUT",
+        body: JSON.stringify(trip)
+      });
+      const idx = state.trips.findIndex(t => t.id === trip.id);
+      if (idx !== -1) state.trips[idx] = updated;
+    } catch (_) {
+      showToast("⚠️ Could not save changes to server");
+    }
+  }
+
+  function saveState() {
+    savePrefs();
+    saveTripToBackend(getActiveTrip());
+  }
+
   function getActiveTrip() {
-    return state.trips.find(t => t.id === state.activeTripId) || state.trips[0];
+    return state.trips.find(t => t.id === state.activeTripId) || state.trips[0] || null;
   }
 
   function formatMoney(amount, currency) {
@@ -526,7 +348,28 @@
     return days;
   }
 
-  document.getElementById("planTripForm").addEventListener("submit", e => {
+  function loadTripIntoForm(trip) {
+    state.editingTripId = trip.id;
+    document.getElementById("tripDest").value = trip.destination;
+    departInput.value = trip.departDate;
+    returnInput.value = trip.returnDate;
+    durationInput.value = trip.duration;
+    document.getElementById("tripCurrency").value = trip.currency;
+    document.getElementById("tripBudget").value = trip.budget;
+    travellerTypeSelect.value = trip.travellerType;
+    travellerCountInput.value = trip.travellerCount;
+    document.getElementById("tripAccommodation").value = trip.accommodation;
+    document.querySelectorAll('#styleChips input[type="checkbox"]').forEach(cb => {
+      cb.checked = (trip.styles || []).includes(cb.value);
+    });
+    document.querySelectorAll('input[name="pace"]').forEach(r => {
+      r.checked = r.value === trip.pace;
+    });
+    const submitBtn = document.querySelector('#planTripForm button[type="submit"]');
+    if (submitBtn) submitBtn.textContent = "💾 Save Trip Changes";
+  }
+
+  document.getElementById("planTripForm").addEventListener("submit", async e => {
     e.preventDefault();
     const dest = document.getElementById("tripDest").value.trim();
     if (!dest) return;
@@ -542,6 +385,54 @@
     const pace = document.querySelector('input[name="pace"]:checked')?.value || "Balanced";
     const styles = Array.from(document.querySelectorAll('#styleChips input:checked')).map(c => c.value);
     if (!styles.length) styles.push("Cultural & Historic");
+
+    const editingId = state.editingTripId;
+    if (editingId) {
+      const existing = state.trips.find(t => t.id === editingId);
+      const generatedDays = buildGeneratedDays(dest, duration, accommodation, styles, pace);
+      const days = existing && existing.destination === dest
+        ? generatedDays.map((gd, idx) => existing.days[idx] || gd)
+        : generatedDays;
+
+      const updatedPayload = {
+        id: editingId,
+        title: `${dest.split(",")[0].trim()} Scrapbook Trip`,
+        destination: dest,
+        departDate,
+        returnDate,
+        duration,
+        currency,
+        budget,
+        travellerType,
+        travellerCount,
+        styles,
+        accommodation,
+        pace,
+        days,
+        packing: existing ? existing.packing : [],
+        expenses: existing ? existing.expenses : []
+      };
+
+      try {
+        const saved = await apiRequest(`/api/trips/${encodeURIComponent(editingId)}`, {
+          method: "PUT",
+          body: JSON.stringify(updatedPayload)
+        });
+        const idx = state.trips.findIndex(t => t.id === editingId);
+        if (idx !== -1) state.trips[idx] = saved;
+        state.activeTripId = saved.id;
+        state.activeDayIndex = 0;
+        state.editingTripId = null;
+        const submitBtn = document.querySelector('#planTripForm button[type="submit"]');
+        if (submitBtn) submitBtn.textContent = "✨ Create My Scrapbook Trip";
+        savePrefs();
+        showToast(`💾 Updated "${saved.title}"!`);
+        navigateTo("itinerary");
+      } catch (_) {
+        showToast("⚠️ Failed to update trip");
+      }
+      return;
+    }
 
     const newTrip = {
       id: "trip-" + Date.now(),
@@ -573,12 +464,20 @@
       ]
     };
 
-    state.trips.unshift(newTrip);
-    state.activeTripId = newTrip.id;
-    state.activeDayIndex = 0;
-    saveState();
-    showToast(`✨ Created "${newTrip.title}"!`);
-    navigateTo("itinerary");
+    try {
+      const saved = await apiRequest("/api/trips", {
+        method: "POST",
+        body: JSON.stringify(newTrip)
+      });
+      state.trips.unshift(saved);
+      state.activeTripId = saved.id;
+      state.activeDayIndex = 0;
+      savePrefs();
+      showToast(`✨ Created "${saved.title}"!`);
+      navigateTo("itinerary");
+    } catch (_) {
+      showToast("⚠️ Failed to save trip");
+    }
   });
 
   // ==================== ITINERARY ====================
@@ -610,7 +509,16 @@
 
   function renderItinerary() {
     const trip = getActiveTrip();
-    if (!trip) return;
+    if (!trip) {
+      document.getElementById("itinTitle").textContent = "No Trip Selected";
+      document.getElementById("itinMetaBar").innerHTML = "";
+      document.getElementById("dayTabs").innerHTML = "";
+      document.getElementById("dayCity").textContent = "—";
+      document.getElementById("dayHotel").textContent = "—";
+      document.getElementById("dayMood").textContent = "Plan a trip to begin!";
+      document.getElementById("scheduleColumns").innerHTML = "";
+      return;
+    }
     if (state.activeDayIndex >= trip.days.length) state.activeDayIndex = 0;
 
     document.getElementById("itinTitle").textContent = trip.title;
@@ -712,6 +620,13 @@
 
   function renderPacking() {
     const trip = getActiveTrip();
+    if (!trip) {
+      document.getElementById("packingSubtitle").textContent = "No trip selected — plan or open a trip first!";
+      document.getElementById("packingStats").textContent = "0 / 0 packed (0%)";
+      document.getElementById("packingProgressBar").style.width = "0%";
+      document.getElementById("packingGrid").innerHTML = "";
+      return;
+    }
     document.getElementById("packingSubtitle").textContent = `Packing bags for: ${trip.title}`;
     const total = trip.packing.length;
     const done = trip.packing.filter(i => i.done).length;
@@ -767,6 +682,7 @@
   document.getElementById("addExpenseForm").addEventListener("submit", e => {
     e.preventDefault();
     const trip = getActiveTrip();
+    if (!trip) return;
     const title = document.getElementById("expTitle").value.trim();
     const amount = Number(document.getElementById("expAmount").value);
     const cat = document.getElementById("expCategory").value;
@@ -781,6 +697,15 @@
 
   function renderBudget() {
     const trip = getActiveTrip();
+    if (!trip) {
+      document.getElementById("budgetSubtitle").textContent = "No trip selected — plan or open a trip first!";
+      document.getElementById("statTotalBudget").textContent = "$0";
+      document.getElementById("statSpentBudget").textContent = "$0";
+      document.getElementById("statRemainingBudget").textContent = "$0";
+      document.getElementById("budgetCategories").innerHTML = "";
+      document.getElementById("expenseList").innerHTML = "";
+      return;
+    }
     const spent = trip.expenses.reduce((sum, x) => sum + Number(x.amount || 0), 0);
     const remaining = trip.budget - spent;
 
@@ -867,29 +792,37 @@
         <p class="trip-card-meta">💰 ${formatMoney(t.budget, t.currency)} · 🛏️ ${t.accommodation}</p>
         <div class="trip-card-actions">
           <button class="btn btn-primary btn-sm open-btn">${isActive ? "View Itinerary" : "Open Trip"}</button>
-          ${state.trips.length > 1 ? `<button class="btn btn-cream btn-sm del-btn">Delete</button>` : ""}
+          <button class="btn btn-mint btn-sm edit-btn">Edit</button>
+          <button class="btn btn-cream btn-sm del-btn">Delete</button>
         </div>
       `;
       card.querySelector(".open-btn").addEventListener("click", () => {
         state.activeTripId = t.id;
         state.activeDayIndex = 0;
-        saveState();
+        savePrefs();
         navigateTo("itinerary");
         showToast(`📒 Opened "${t.title}"`);
       });
-      const delBtn = card.querySelector(".del-btn");
-      if (delBtn) {
-        delBtn.addEventListener("click", () => {
+      card.querySelector(".edit-btn").addEventListener("click", () => {
+        loadTripIntoForm(t);
+        navigateTo("plan");
+        showToast(`✏️ Editing "${t.title}"`);
+      });
+      card.querySelector(".del-btn").addEventListener("click", async () => {
+        try {
+          await apiRequest(`/api/trips/${encodeURIComponent(t.id)}`, { method: "DELETE" });
           state.trips = state.trips.filter(x => x.id !== t.id);
           if (state.activeTripId === t.id) {
-            state.activeTripId = state.trips[0].id;
+            state.activeTripId = state.trips[0] ? state.trips[0].id : null;
             state.activeDayIndex = 0;
           }
-          saveState();
+          savePrefs();
           renderAll();
-          showToast("🗑️ Trip removed from shelf");
-        });
-      }
+          showToast("🗑️ Trip deleted from database");
+        } catch (_) {
+          showToast("⚠️ Failed to delete trip");
+        }
+      });
       grid.appendChild(card);
     });
   }
@@ -929,6 +862,9 @@
         <button class="btn btn-mint btn-sm plan-dest-btn">✨ Plan This Trip</button>
       `;
       card.querySelector(".plan-dest-btn").addEventListener("click", () => {
+        state.editingTripId = null;
+        const submitBtn = document.querySelector('#planTripForm button[type="submit"]');
+        if (submitBtn) submitBtn.textContent = "✨ Create My Scrapbook Trip";
         fillPlanForm(d);
         navigateTo("plan");
         showToast(`✈️ Pre-filled ${d.name} in Plan Trip!`);
@@ -940,7 +876,11 @@
   // ==================== HOME ACTIVE BANNER & FOOTER ====================
   function renderHomeBanner() {
     const trip = getActiveTrip();
-    if (!trip) return;
+    if (!trip) {
+      document.getElementById("homeActiveTitle").textContent = "No Trips Yet";
+      document.getElementById("homeActiveMeta").textContent = "Create your first trip in Plan Trip!";
+      return;
+    }
     document.getElementById("homeActiveTitle").textContent = trip.title;
     document.getElementById("homeActiveMeta").textContent =
       `${trip.duration} Days · ${trip.travellerType} (${trip.travellerCount}) · ${trip.styles.join(", ")} · ${trip.pace} Pace`;
@@ -967,25 +907,22 @@
     renderDestinations();
   }
 
-  async function initDB() {
-    if (!window.TravelMateDB) return;
+  async function initApp() {
     try {
-      const dbTrips = await window.TravelMateDB.loadAllTrips();
-      if (dbTrips && dbTrips.length) {
-        state.trips = dbTrips;
+      const serverTrips = await apiRequest("/api/trips");
+      if (Array.isArray(serverTrips)) {
+        state.trips = serverTrips;
         if (!state.trips.some(t => t.id === state.activeTripId)) {
-          state.activeTripId = state.trips[0].id;
+          state.activeTripId = state.trips[0] ? state.trips[0].id : null;
           state.activeDayIndex = 0;
         }
         renderAll();
-      } else {
-        await window.TravelMateDB.saveAllTrips(state.trips);
       }
     } catch (_) {
-      // Keep in-memory state if IndexedDB is blocked
+      showToast("⚠️ Start server.py to connect database");
     }
   }
 
   renderAll();
-  initDB();
+  initApp();
 })();
